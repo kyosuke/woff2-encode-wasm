@@ -12,6 +12,21 @@ const ttfBytes = new Uint8Array(
   readFileSync(join(__dirname, 'fixtures', 'Abel-Regular.ttf'))
 );
 
+/** Copy a TTF with the OVERLAP_SIMPLE flag set on glyph 0 */
+function withOverlapFlag(ttf: Uint8Array): Uint8Array {
+  const font = ttf.slice();
+  const view = new DataView(font.buffer);
+  for (let i = 0; i < view.getUint16(4); i++) {
+    const record = 12 + i * 16;
+    if (String.fromCharCode(...font.subarray(record, record + 4)) !== 'glyf') continue;
+    const glyph = view.getUint32(record + 8);
+    const instructions = glyph + 10 + view.getInt16(glyph) * 2;
+    font[instructions + 2 + view.getUint16(instructions)] |= 0x40;
+    return font;
+  }
+  throw new Error('glyf table not found');
+}
+
 describe('woff2-encode-wasm', () => {
   beforeAll(async () => {
     await init(wasmBuf);
@@ -44,6 +59,11 @@ describe('woff2-encode-wasm', () => {
       for (let i = 1; i < results.length; i++) {
         expect(results[i]).toEqual(results[0]);
       }
+    });
+
+    it('preserves the glyf OVERLAP_SIMPLE flag', async () => {
+      // google/woff2 before 1.0.3 dropped the flag, so both outputs were identical.
+      expect(await encode(withOverlapFlag(ttfBytes))).not.toEqual(await encode(ttfBytes));
     });
 
     it('rejects empty input', async () => {
