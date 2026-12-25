@@ -117,7 +117,7 @@ npm run test:workers   # Cloudflare Workers tests only
 Individual steps:
 
 ```bash
-npm run fetch-deps     # download google/woff2 v1.0.2 + brotli v1.1.0
+npm run fetch-deps     # download google/woff2 v1.0.3 + brotli v1.2.1
 npm run build:wasm     # compile to dist/encoder.wasm (~750 KB)
 npm run build:js       # compile TS to dist/index.js + dist/index.d.ts
 ```
@@ -176,8 +176,8 @@ This makes the module trivially instantiable in any environment without Emscript
 
 | Dependency | Version |
 |---|---|
-| google/woff2 | v1.0.2 |
-| google/brotli | v1.1.0 |
+| google/woff2 | v1.0.3 |
+| google/brotli | v1.2.1 |
 | Emscripten | CI pinned to 6.0.13 (local builds may vary) |
 
 ## License
