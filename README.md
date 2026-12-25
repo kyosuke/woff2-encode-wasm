@@ -178,7 +178,7 @@ This makes the module trivially instantiable in any environment without Emscript
 |---|---|
 | google/woff2 | v1.0.2 |
 | google/brotli | v1.1.0 |
-| Emscripten | CI pinned to 6.0.13 (local builds may vary) |
+| Emscripten | CI pinned to 7.0.5 (local builds may vary) |
 
 ## License
 

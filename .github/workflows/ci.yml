@@ -17,12 +17,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 24.14.1
+          node-version-file: .node-version
           cache: npm
 
       - name: Setup Deno
@@ -36,8 +36,8 @@ jobs:
       - name: Install Emscripten SDK (pinned)
         run: |
           git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
-          "$HOME/emsdk/emsdk" install 6.0.13
-          "$HOME/emsdk/emsdk" activate 6.0.13
+          "$HOME/emsdk/emsdk" install 7.0.5
+          "$HOME/emsdk/emsdk" activate 7.0.5
 
       - name: Build (wasm + js)
         run: |
