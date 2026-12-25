@@ -1,6 +1,6 @@
 /**
  * Test Worker entry point — wraps the woff2-encode-wasm library.
- * Used by vitest-pool-workers for integration testing.
+ * Used by @cloudflare/vitest-plugin for integration testing.
  */
 import wasmModule from '../../dist/encoder.wasm';
 import { init, encode } from '../../src/index.js';
