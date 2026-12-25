@@ -25,11 +25,6 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: 2.7.11
-
       - name: Verify tag matches package version
         if: github.ref_type == 'tag'
         run: |

@@ -11,7 +11,7 @@
  *   - wasi_snapshot_preview1.proc_exit     (throws — should never fire)
  *
  * For Cloudflare Workers the caller passes a pre-compiled WebAssembly.Module
- * (imported from the .wasm file by the bundler). For Node.js and Deno the
+ * (imported from the .wasm file by the bundler). For Node.js the
  * caller can pass an ArrayBuffer or Uint8Array of the .wasm bytes.
  */
 
@@ -61,7 +61,7 @@ const importObject = {
  * await init(wasmModule);
  * ```
  *
- * In **Node.js / Deno**, pass the raw `.wasm` bytes:
+ * In **Node.js**, pass the raw `.wasm` bytes:
  * ```ts
  * await init(fs.readFileSync('encoder.wasm'));
  * ```
@@ -103,13 +103,13 @@ export async function init(source: WasmSource): Promise<void> {
         instance = result.instance;
       }
     } else if (source) {
-      // ArrayBuffer / Uint8Array path (Node.js, Deno)
+      // ArrayBuffer / Uint8Array path (Node.js)
       const result = await WebAssembly.instantiate(source, importObject);
       instance = result.instance;
     } else {
       throw new Error(
         'woff2-encode-wasm: init() requires a WasmSource argument. ' +
-        'Pass a WebAssembly.Module (Workers) or ArrayBuffer/Uint8Array (Node/Deno).'
+        'Pass a WebAssembly.Module (Workers) or ArrayBuffer/Uint8Array (Node.js).'
       );
     }
 

@@ -4,8 +4,6 @@ Encode TTF/OTF fonts to WOFF2 using the official [google/woff2](https://github.c
 
 **Primary runtime target: Cloudflare Workers.** Also works in Node.js ≥ 22.
 
-Deno is still covered by a smoke test in CI but is not a supported target and may be dropped in a future release.
-
 ## What this package does
 
 - Encodes TTF or OTF font bytes into WOFF2 format.
@@ -105,12 +103,11 @@ const woff2 = await encode(ttf);
 Prerequisites:
 
 - [Emscripten SDK](https://emscripten.org/docs/getting_started/) (`emcc` on PATH) — for building the `.wasm`
-- [Deno](https://deno.com/) — only needed for `npm test` (Deno smoke test)
 
 ```bash
 npm run build          # fetch deps + compile wasm + compile TS
-npm test               # run all tests (Node + Workers + Deno)
-npm run test:node      # Node.js tests only (no Deno required)
+npm test               # run all tests (Node + Workers)
+npm run test:node      # Node.js tests only
 npm run test:workers   # Cloudflare Workers tests only
 ```
 
